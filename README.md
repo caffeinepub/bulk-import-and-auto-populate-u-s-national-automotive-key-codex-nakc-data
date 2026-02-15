@@ -1,2 +1,3 @@
-# bulk-import-and-auto-populate-u-s-national-automotive-key-codex-nakc-data
-Exported from Caffeine project: Bulk import and auto-populate U.S. National Automotive Key Codex (NAKC) data
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,126 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend import workflow and themed empty-state prompt for NAKC (USA) dataset",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Add an \"Import NAKC (USA)\" workflow for uploading a JSON dataset, previewing, confirming import, and showing a structured import summary with row-level errors.",
+      "acceptanceCriteria": [
+        "UI provides a file picker for a JSON dataset and validates file type/size before upload/processing.",
+        "UI shows a pre-import preview (record count + a small sample) and requires explicit confirmation to run the import.",
+        "After import, UI displays created/updated/skipped/failed counts and a scrollable list/table of failed items with reasons.",
+        "On success, the main list refreshes automatically (React Query cache invalidation) and newly imported entries are searchable/filterable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Extend the typed backend interface to include the bulk import capability and supporting types for an import summary (counts + per-item failures with English error reasons) so the frontend can call the backend function and render results safely."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a React Query mutation hook for the NAKC bulk import call; on success, invalidate/refetch the existing list/search/filter queries (e.g., carEntries and any make/filter caches) to ensure newly imported entries become immediately searchable/filterable."
+        },
+        {
+          "path": "frontend/src/components/ImportNAKCDialog.tsx",
+          "operation": "create",
+          "description": "Create an \"Import NAKC (USA)\" dialog component that: (1) accepts a JSON file via file input, validates type and size, (2) parses locally to show preview stats (record count + a small sample), (3) requires explicit confirmation before calling the backend import, and (4) renders the import summary plus a scrollable table/list of row-level failures in English. Use shadcn-ui components (e.g., Dialog, Button, Alert, Table, ScrollArea, Progress) to implement the workflow UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Import NAKC dialog into the app shell (state to open/close; provide callbacks). Ensure the import mutation triggers React Query invalidation and the list refreshes automatically after a successful import. Use the existing main layout (no new routes)."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add an \"Import NAKC (USA)\" call-to-action (button) in the header that opens the import dialog. Use existing shadcn-ui Button styling for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/CarEntryList.tsx",
+          "operation": "modify",
+          "description": "Adjust list behavior to support post-import refresh UX: ensure the list reflects new results after query invalidation; also support an import call-to-action in the empty state by allowing App to provide an import-open callback (used by REQ-5)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Detect when there are 0 entries and show a clear prompt to import NAKC (USA) data without any external fetching.",
+      "acceptanceCriteria": [
+        "When there are 0 entries, the app shows a clear call-to-action prompting the user to import the NAKC (USA) dataset.",
+        "The app does not attempt any automatic external download/scraping of NAKC data.",
+        "Once data is imported, the prompt is no longer shown and the normal list UI is displayed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CarEntryList.tsx",
+          "operation": "modify",
+          "description": "Replace the current generic empty-state alert with an import-focused empty database prompt when the underlying dataset is empty (0 entries) and no search/filter is active. Include a prominent button that opens the existing Import NAKC dialog (provided via prop), and keep all messaging in English. Use shadcn-ui components for the prompt (e.g., Alert/Card + Button); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Treat the \"startup check\" as part of initial data loading: pass an \"open import\" callback down to the list empty-state prompt, and ensure the prompt disappears automatically once import completes and car entries queries refetch (no external fetching)."
+        },
+        {
+          "path": "frontend/src/components/ImportNAKCDialog.tsx",
+          "operation": "modify",
+          "description": "Ensure the dialog can be launched from the empty-state prompt path (as well as header), and that its completion path closes the dialog and leaves the user on the refreshed list view (no extra navigation)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive professional \"shop manual\" theme across the UI (light/dark) with accessible styling and English text.",
+      "acceptanceCriteria": [
+        "UI styling updates are consistent across screens/components and remain accessible (contrast, focus states).",
+        "Light and dark mode both look intentional and cohesive (not default-only).",
+        "No user-facing text is introduced in a language other than English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Refine global theme tokens (OKLCH variables) to a warm-neutral, high-readability \"shop manual\" palette for both light and dark modes. Add/adjust base typography and focus-visible styles via existing global layers to keep accessibility strong and styling consistent."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the updated visual system (e.g., subtle shadows/borders/typography defaults) while continuing to rely on the existing CSS variable token approach for light/dark modes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Align the main page header text styling and spacing with the updated theme (strong typography, manual-like hierarchy) and ensure all user-facing strings remain in English."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Update header styling to better match the cohesive theme (e.g., borders, background translucency, title/subtitle hierarchy) while preserving the theme toggle behavior and ensuring good contrast/focus states in both modes."
+        },
+        {
+          "path": "frontend/src/components/CarEntryDetail.tsx",
+          "operation": "modify",
+          "description": "Make small, consistent style refinements to the detail panel (badges, labels, spacing, tab styling) so it matches the updated theme in both light and dark modes, without changing feature behavior."
+        },
+        {
+          "path": "frontend/src/components/CarEntryList.tsx",
+          "operation": "modify",
+          "description": "Make list and empty-state visual refinements (card borders, hover states, typography) consistent with the updated theme and accessible focus/hover treatment, while keeping text in English."
+        },
+        {
+          "path": "frontend/src/components/SearchAndFilters.tsx",
+          "operation": "modify",
+          "description": "Polish search/filter controls to match the new theme (spacing, typography, and consistent control sizing) and ensure focus/active states are clear in both light and dark modes using existing shadcn-ui primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Align footer styling with the updated theme (muted tones, typography) and ensure link contrast/focus states remain accessible in both modes."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T17:31:26.061Z",
+  "summary": "Frontend import workflow, empty-database prompt, and a new visual theme were added, and getUniqueCarMakes() was updated. However, the backend bulk import API and stable upgrade persistence for carEntries are not shown as implemented in the provided diff summary. The diff also introduces Internet Identity hook code that was not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend bulk import method that accepts a list of (id, CarEntry) records and returns a structured summary (created/updated/skipped/failed + per-item failure reasons) with per-record validation and non-trapping behavior for individual errors.",
+      "reason": "backend/main.mo in the diff summary does not show any new bulk import method (e.g., bulkImportCarEntries) nor any import summary types/logic. The frontend hook explicitly checks for bulkImportCarEntries and falls back to per-item addCarEntry, suggesting the backend method may be missing.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Persist imported car entries across canister upgrades by migrating carEntries from an in-memory Map to a stable representation with preupgrade/postupgrade (and migration if needed) without data loss or duplication.",
+      "reason": "backend/main.mo still declares carEntries as a mutable in-memory Map (var carEntries = Map.empty...) and the diff summary does not show any stable variables or preupgrade/postupgrade hooks. The added backend/migration.mo merely returns the same Map (no stable representation indicated).",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added Internet Identity authentication hook/provider code in the frontend.",
+      "reason": "BuildRequest explicitly states to use Internet Identity only if authentication is required later; no requirement asks to add authentication now. The diff introduces a substantial useInternetIdentity hook/provider implementation.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Footer includes third-party attribution/link ('caffeine.ai') and 'Built with' messaging.",
+      "reason": "Not requested by any requirement; introduces new user-facing text and an external link unrelated to the import/persistence/theme requirements.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CarEntryDetail.tsx",
+    "frontend/src/components/CarEntryList.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/ImportNAKCDialog.tsx",
+    "frontend/src/components/SearchAndFilters.tsx",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/types/import.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

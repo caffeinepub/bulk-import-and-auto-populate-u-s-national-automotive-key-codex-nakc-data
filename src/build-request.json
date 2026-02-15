@@ -1,0 +1,145 @@
+{
+  "kind": "build_request",
+  "title": "Bulk import and auto-populate U.S. National Automotive Key Codex (NAKC) data",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add backend support for bulk importing U.S. National Automotive Key Codex (NAKC) USA car/key records by accepting a user-supplied dataset (JSON) and inserting/updating many `CarEntry` records in one call, returning a structured import summary (e.g., created/updated/skipped/failed with per-row error reasons).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a new bulk import method that accepts a list of (id, CarEntry) records derived from a user-supplied dataset and processes them in one request.",
+        "Import response includes counts for created/updated/skipped/failed and includes per-item error messages for failed items.",
+        "Backend validates required fields (make, model, year range, blankCode, keyType, brand) and rejects/marks invalid records without trapping the entire call.",
+        "Import does not trap for individual record errors; only traps for unexpected system failures."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Make imported car entries persist across canister upgrades by migrating `carEntries` storage from an in-memory `Map` to a stable representation, including preupgrade/postupgrade (and a migration if required by the current deployed state) so existing entries are not lost.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After a canister upgrade, previously imported/added car entries remain available via `getAllCarEntries`.",
+        "Migration handles existing deployed state safely (no data loss) and is compatible with the project’s single-actor backend architecture.",
+        "Upgrade process is idempotent (running upgrade multiple times does not duplicate records)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Fix the backend `getUniqueCarMakes()` to return unique `CarEntry.make` values (not internal map keys/ids), sorted for UI display.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`getUniqueCarMakes()` returns a de-duplicated list of makes derived from stored `CarEntry` values.",
+        "Returned makes are sorted consistently (lexicographically).",
+        "The method works correctly after bulk import and after upgrade persistence changes."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a frontend \"Import NAKC (USA)\" workflow that lets a user upload a NAKC USA dataset file (JSON), previews basic stats (e.g., number of records, sample rows), triggers the backend bulk import, and displays the import summary and any row-level errors in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI provides a file picker for a JSON dataset and validates file type/size before upload/processing.",
+        "UI shows a pre-import preview (record count + a small sample) and requires explicit confirmation to run the import.",
+        "After import, UI displays created/updated/skipped/failed counts and a scrollable list/table of failed items with reasons.",
+        "On success, the main list refreshes automatically (React Query cache invalidation) and newly imported entries are searchable/filterable."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a frontend startup check that detects an empty database and prompts the user to import the U.S. NAKC dataset (instead of showing only an empty-state message), without attempting to fetch NAKC data from external sources.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When there are 0 entries, the app shows a clear call-to-action prompting the user to import the NAKC (USA) dataset.",
+        "The app does not attempt any automatic external download/scraping of NAKC data.",
+        "Once data is imported, the prompt is no longer shown and the normal list UI is displayed."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a cohesive visual theme across the existing UI (header, list, detail panels, import flow) suitable for a professional automotive locksmith reference tool—e.g., a clean \"shop manual\" look with warm neutral tones and strong typography—used consistently in both light and dark modes, with all user-facing text in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5",
+          "msg-7"
+        ],
+        "quotes": [
+          "Use all national key codex in \n usa",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI styling updates are consistent across screens/components and remain accessible (contrast, focus states).",
+        "Light and dark mode both look intentional and cohesive (not default-only).",
+        "No user-facing text is introduced in a language other than English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not fetch, scrape, or embed U.S. National Automotive Key Codex (NAKC) data from external websites/APIs; the system must rely on user-supplied dataset files for population.",
+    "Backend must remain a single Motoko actor (all core logic in backend/main.mo); introduce a migration file only if required to preserve existing deployed state.",
+    "Do not modify files under frontend/src/components/ui or other immutable frontend paths listed in SYSTEM_CONTEXT.",
+    "Use Internet Identity only if authentication is required later; do not add third-party auth providers."
+  ],
+  "nonGoals": [
+    "Building or sourcing an official NAKC USA dataset (content acquisition/licensing is outside scope).",
+    "Adding real-time collaboration or sync.",
+    "Adding external databases or third-party cloud storage.",
+    "Changing the existing car entry detail features (image gallery, interactive diagram) beyond what is required to support imported records."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

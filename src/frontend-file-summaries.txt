@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component orchestrating header, search, list, detail view, and import dialog with state management and theme provider.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including useBulkImportCarEntries mutation with fallback to individual addCarEntry calls when bulk method is unavailable.",
+  "frontend/src/components/Header.tsx": "Application header with branding, Import NAKC button, and theme toggle using a professional shop manual aesthetic.",
+  "frontend/src/components/Footer.tsx": "Footer with copyright notice, caffeine.ai attribution, and subtle styling consistent with shop manual theme.",
+  "frontend/src/components/SearchAndFilters.tsx": "Search bar and filter controls with consistent sizing, improved typography, and clear visual hierarchy matching the updated theme.",
+  "frontend/src/components/CarEntryList.tsx": "Displays car entries list with empty-state prompt for importing NAKC data when database is empty, plus search/filter support.",
+  "frontend/src/components/CarEntryDetail.tsx": "Detailed car entry view with refined styling, separators, and tabbed interface for gallery and diagram display matching shop manual theme.",
+  "frontend/src/components/ImageGallery.tsx": "Image carousel component for displaying key blank images with navigation controls and loading states.",
+  "frontend/src/components/InteractiveDiagram.tsx": "SVG-based interactive diagram showing key cut positions and depths with zoom controls, tooltips, and front/side view switching.",
+  "frontend/src/lib/searchStore.ts": "Zustand state management store for search term, key type filter, and brand filter with clear functionality.",
+  "frontend/src/lib/formatters.ts": "Utility functions to format KeyBlankType and KeyBrand enums into human-readable display strings.",
+  "frontend/src/index.css": "Global styles with warm-neutral OKLCH color system for professional \"shop manual\" theme in both light and dark modes with enhanced typography and focus states.",
+  "frontend/src/backend.d.ts": "Extended TypeScript interface for backend with ImportSummary and ImportItemFailure types to support bulk import functionality and error reporting.",
+  "frontend/src/components/ImportNAKCDialog.tsx": "Multi-step dialog component for importing NAKC JSON datasets with file validation, preview, confirmation, progress tracking, and detailed import summary with failure reporting.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme tokens, custom shadows, and professional font families (Inter, JetBrains Mono) for shop manual aesthetic.",
+  "frontend/src/types/import.ts": "Type definitions for import functionality including ImportSummary and ImportItemFailure interfaces used by the import dialog and queries."
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-frontend-import-nakc-usa-workflow-that-lets-a-user-upload-a-nakc-usa-dataset-file-json-previews-basic-stats-e-g-number-of-records-sample-rows-triggers-the-backend-bulk-import-and-displays-the-import-summary-and-any-row-level-errors-in-english",
+      "featureTitle": "Add a frontend \"Import NAKC (USA)\" workflow that lets a user upload a NAKC USA dataset file (JSON), previews basic stats (e.g., number of records, sample rows), triggers the backend bulk import, and displays the import summary and any row-level errors in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CarEntryList.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ImportNAKCDialog.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-frontend-startup-check-that-detects-an-empty-database-and-prompts-the-user-to-import-the-u-s-nakc-dataset-instead-of-showing-only-an-empty-state-message-without-attempting-to-fetch-nakc-data-from-external-sources",
+      "featureTitle": "Add a frontend startup check that detects an empty database and prompts the user to import the U.S. NAKC dataset (instead of showing only an empty-state message), without attempting to fetch NAKC data from external sources.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CarEntryList.tsx",
+        "frontend/src/components/ImportNAKCDialog.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-across-the-existing-ui-header-list-detail-panels-import-flow-suitable-for-a-professional-automotive-locksmith-reference-tool-e-g-a-clean-shop-manual-look-with-warm-neutral-tones-and-strong-typography-used-consistently-in-both-light-and-dark-modes-with-all-user-facing-text-in-english",
+      "featureTitle": "Apply a cohesive visual theme across the existing UI (header, list, detail panels, import flow) suitable for a professional automotive locksmith reference tool—e.g., a clean \"shop manual\" look with warm neutral tones and strong typography—used consistently in both light and dark modes, with all user-facing text in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CarEntryDetail.tsx",
+        "frontend/src/components/CarEntryList.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/SearchAndFilters.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
